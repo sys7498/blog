@@ -114,7 +114,7 @@
 .photo-card {
   flex-shrink: 0;
   width: 220px;
-  height: auto; /* 사진 원본 비율 유지 (크롭 없음) */
+  aspect-ratio: 3 / 4;
   border-radius: 20px;
   overflow: hidden;
   border: 1px solid #ececec;
@@ -125,8 +125,12 @@
 }
 .photo-card img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
+  // Crop excess sky while keeping the seated portrait and waterfront.
+  transform: scale(1.7);
+  transform-origin: 85% 100%;
 }
 .eyebrow {
   font-family: var(--mono);

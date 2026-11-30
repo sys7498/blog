@@ -33,7 +33,7 @@ export const PROFILE: Profile = {
   affiliation: 'KAIST',
   email: 'sys7498@kaist.ac.kr',
   location: 'Daejeon, Republic of Korea',
-  photo: 'assets/yoonseokshin_photo.jpg',
+  photo: 'assets/yoonseok-waterfront.jpeg',
   tagline:
     'I research how machines perceive and understand the world inside virtual reality.',
   bio: [
