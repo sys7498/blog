@@ -102,8 +102,18 @@
     <section id="publication" class="section reveal">
       <h2 class="section-title">Publications</h2>
 
-      <div class="pub-group" *ngIf="papers.length">
+      <div class="pub-group" *ngIf="papers.length || underReviewNotice">
         <div class="group-label">Papers</div>
+        <div class="media-row" *ngIf="underReviewNotice">
+          <div class="thumb" [style.background]="cover(0)">
+            <span class="thumb-ico" aria-hidden="true">📄</span>
+          </div>
+          <div class="media-main">
+            <div class="media-year">Under review</div>
+            <div class="entry-title">Manuscript under review</div>
+            <div class="entry-venue">Details withheld during anonymous peer review.</div>
+          </div>
+        </div>
         <div class="media-row" *ngFor="let p of papers; let i = index">
           <div class="thumb" [style.background]="p.thumbnail ? null : cover(i + 1)">
             <img *ngIf="p.thumbnail" [src]="p.thumbnail" [alt]="p.title" />
@@ -177,10 +187,6 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="pub-group under-review-notice">
-        <div class="group-label">Under Review</div>
-        <p>{{ underReviewNotice }}</p>
       </div>
     </section>
 

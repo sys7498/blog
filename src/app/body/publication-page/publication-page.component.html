@@ -4,6 +4,11 @@
     <p class="page-sub">Papers, demos, posters, and other research publications.</p>
 
     <div class="list">
+      <div class="list-item" *ngIf="underReviewNotice" style="cursor: default;">
+        <div class="item-meta">Paper · Under review</div>
+        <div class="item-title">Manuscript under review</div>
+        <div class="item-summary">Details withheld during anonymous peer review.</div>
+      </div>
       <div class="list-item" *ngFor="let p of publications" style="cursor: default;">
         <div class="item-meta">
           <span>{{ p.year }} · {{ p.venue }}</span>
@@ -20,9 +25,5 @@
         </div>
       </div>
     </div>
-    <section class="under-review-notice" aria-label="Under review">
-      <h2>Under Review</h2>
-      <p>{{ underReviewNotice }}</p>
-    </section>
   </div>
 </div>
