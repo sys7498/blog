@@ -128,9 +128,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  // Crop excess sky while keeping the seated portrait and waterfront.
-  transform: scale(1.7);
-  transform-origin: 85% 100%;
 }
 .eyebrow {
   font-family: var(--mono);
