@@ -31,3 +31,6 @@ export const PUBLICATIONS: Publication[] = [
   //   links: [{ label: 'PDF', url: '#' }],
   // },
 ];
+
+// Public placeholder only: keep anonymous submission details out of this repository.
+export const UNDER_REVIEW_NOTICE = 'Manuscript under review. Details withheld during anonymous peer review.';

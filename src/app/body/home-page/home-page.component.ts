@@ -12,7 +12,7 @@ import { ActivatedRoute } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { PROFILE } from '../../../data/profile';
 import cooking from '../../../data/cooking.json';
-import { PUBLICATIONS, Publication } from '../../../data/publications';
+import { PUBLICATIONS, Publication, UNDER_REVIEW_NOTICE } from '../../../data/publications';
 import { parseBibtex } from '../../../data/bibtex';
 import { NavService } from '../../services/nav.service';
 import { CvService } from '../../services/cv.service';
@@ -28,6 +28,7 @@ export class HomePageComponent implements OnInit, AfterViewInit, OnDestroy {
   public readonly profile = PROFILE;
   public readonly cooking = cooking;
   public readonly cookPhotos = cooking.posts.map((post) => post.image);
+  public readonly underReviewNotice = UNDER_REVIEW_NOTICE;
   public publications: Publication[] = [...PUBLICATIONS];
   public cookPhotoIndex = 0;
   public cookPreviewOpen = false;

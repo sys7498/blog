@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
-import { PUBLICATIONS, Publication } from '../../../data/publications';
+import { PUBLICATIONS, Publication, UNDER_REVIEW_NOTICE } from '../../../data/publications';
 import { parseBibtex } from '../../../data/bibtex';
 
 @Component({
@@ -12,6 +12,7 @@ import { parseBibtex } from '../../../data/bibtex';
   styleUrl: './publication-page.component.scss',
 })
 export class PublicationPageComponent implements OnInit {
+  public readonly underReviewNotice = UNDER_REVIEW_NOTICE;
   public publications: Publication[] = [];
 
   constructor(private http: HttpClient) {}
