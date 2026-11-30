@@ -50,7 +50,7 @@ function clean(value) {
   return value.replace(/[{}]/g, '').replace(/\s+/g, ' ').trim();
 }
 
-function formatAuthors(raw) {
+function formatAuthors(raw, equalFirst = 0) {
   return raw
     .split(/\s+and\s+/i)
     .map((name) => {
@@ -58,6 +58,7 @@ function formatAuthors(raw) {
       if (parts.length === 2) return `${parts[1].trim()} ${parts[0].trim()}`;
       return name.trim();
     })
+    .map((name, index) => index < equalFirst ? `${name}*` : name)
     .join(', ');
 }
 
@@ -108,7 +109,8 @@ function parseBibtex(src) {
     const cat = clean(fields.category || '').toLowerCase();
     pubs.push({
       title: clean(fields.title),
-      authors: formatAuthors(clean(fields.author || '')),
+      authors: formatAuthors(clean(fields.author || ''), Number(fields.equalfirst) || 0),
+      authorNote: Number(fields.equalfirst) > 0 ? '* Equal contribution' : '',
       venue: clean(fields.journal || fields.booktitle || fields.note || 'Preprint'),
       year: Number.parseInt(clean(fields.year || '0'), 10) || 0,
       category: cat === 'unclassified' ? 'Other Publications' : cat.includes('demo') || cat.includes('poster') ? 'Demos & Posters' : 'Papers',
@@ -198,6 +200,7 @@ function addPublication(doc, pub) {
   doc.x = contentX;
   doc.y += 2;
   addAuthors(doc, pub.authors);
+  if (pub.authorNote) doc.font('Helvetica').fontSize(8).fillColor('#777').text(pub.authorNote);
   if (pub.doi) {
     doc
       .font('Helvetica')

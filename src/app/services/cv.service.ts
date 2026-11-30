@@ -164,6 +164,14 @@ class CvLayout {
     this.y += 11;
 
     this.authors(stripHtml(pub.authors));
+    if (pub.authorNote) {
+      this.ensureSpace(12);
+      this.doc.setFont('times', 'normal');
+      this.doc.setFontSize(8);
+      this.doc.setTextColor(110, 110, 110);
+      this.doc.text(pub.authorNote, this.margin, this.y);
+      this.y += 11;
+    }
 
     const doi = pub.links?.find((link) => link.label === 'DOI')?.url;
     if (doi) {

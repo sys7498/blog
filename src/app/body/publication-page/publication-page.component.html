@@ -14,6 +14,7 @@
         </div>
         <div class="item-title">{{ p.title }}</div>
         <div class="item-summary" [innerHTML]="p.authors"></div>
+            <div class="author-note" *ngIf="p.authorNote">{{ p.authorNote }}</div>
         <div class="linkrow" *ngIf="p.links?.length">
           <a *ngFor="let l of p.links" [href]="l.url" target="_blank" rel="noopener">{{ l.label }}</a>
         </div>

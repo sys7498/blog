@@ -11,6 +11,7 @@ export type PubCategory = 'paper' | 'demo-poster' | 'unclassified';
 export interface Publication {
   title: string;
   authors: string;
+  authorNote?: string; // Equal contribution, when specified in BibTeX
   venue: string; // 학회/저널
   year: number;
   category: PubCategory; // 'paper' | 'demo-poster' (.bib 의 category 필드로 지정)

@@ -27,7 +27,7 @@ function readBraced(src: string, start: number): [string, number] {
 }
 
 /** "Last, First and Last, First" → "First Last, First Last" */
-function formatAuthors(raw: string): string {
+function formatAuthors(raw: string, equalFirst: number = 0): string {
   return raw
     .split(/\s+and\s+/i)
     .map((name) => {
@@ -40,6 +40,7 @@ function formatAuthors(raw: string): string {
     .map((name) =>
       /^(Yoonseok|Y\.)\s+Shin$/.test(name) ? `<strong>${name}</strong>` : name
     )
+    .map((name, index) => index < equalFirst ? `${name}<sup>*</sup>` : name)
     .join(', ');
 }
 
@@ -120,9 +121,11 @@ export function parseBibtex(src: string): Publication[] {
     const thumbnail = clean(f['thumbnail'] || f['image'] || '') || undefined;
     const award = clean(f['award'] || '') || undefined;
 
+    const equalFirst = Math.max(0, parseInt(f['equalfirst'] || '0', 10) || 0);
     pubs.push({
       title: clean(f['title'] || 'Untitled'),
-      authors: formatAuthors(clean(f['author'] || '')),
+      authors: formatAuthors(clean(f['author'] || ''), equalFirst),
+      authorNote: equalFirst > 0 ? '* Equal contribution' : undefined,
       venue,
       year: parseInt(clean(f['year'] || '0'), 10) || 0,
       category,

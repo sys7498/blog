@@ -376,3 +376,16 @@ button, [role="button"] {
     color: #000;
   }
 }
+
+/* A quiet, shared author credit for publication lists. */
+.author-note {
+  margin-top: 2px;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--muted, #777);
+}
+.entry-org sup, .item-summary sup {
+  font-size: 0.65em;
+  line-height: 0;
+  margin-left: 1px;
+}

@@ -119,6 +119,7 @@
             </div>
             <div class="entry-title">{{ p.title }}</div>
             <div class="entry-org" [innerHTML]="p.authors"></div>
+            <div class="author-note" *ngIf="p.authorNote">{{ p.authorNote }}</div>
             <div class="entry-venue">{{ p.venue }}</div>
             <div class="linkrow" *ngIf="p.links?.length">
               <a *ngFor="let l of p.links" [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a>
@@ -144,6 +145,7 @@
             </div>
             <div class="entry-title">{{ p.title }}</div>
             <div class="entry-org" [innerHTML]="p.authors"></div>
+            <div class="author-note" *ngIf="p.authorNote">{{ p.authorNote }}</div>
             <div class="entry-venue">{{ p.venue }}</div>
             <div class="linkrow" *ngIf="p.links?.length">
               <a *ngFor="let l of p.links" [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a>
@@ -168,6 +170,7 @@
             </div>
             <div class="entry-title">{{ p.title }}</div>
             <div class="entry-org" [innerHTML]="p.authors"></div>
+            <div class="author-note" *ngIf="p.authorNote">{{ p.authorNote }}</div>
             <div class="entry-venue">{{ p.venue }}</div>
             <div class="linkrow" *ngIf="p.links?.length">
               <a *ngFor="let l of p.links" [href]="l.url" target="_blank" rel="noopener">{{ l.label }} ↗</a>
